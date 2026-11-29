@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Forgive Me? ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #2b1715, #6d3541, #3a2026);
+  color: #fff4ec;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 30px 20px 60px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #ffd9df;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.photo {
+  width: 100%;
+  max-width: 420px;
+  border: 3px solid #e7b8a8;
+  border-radius: 22px;
+  box-shadow: 0 0 35px #e7b8a844;
+  margin: 20px auto;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.yes {
+  background: #e8a6b7;
+  color: #391b24;
+}
+
+.no {
+  background: #eee0d5;
+  color: #38221e;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.card {
+  background: rgba(255,255,255,.08);
+  border: 1px solid #ffffff22;
+  border-radius: 24px;
+  padding: 25px 18px;
+  margin-top: 25px;
+  backdrop-filter: blur(8px);
+}
+
+.hidden {
+  display: none;
+}
+
+#letter {
+  text-align: left;
+  white-space: pre-line;
+  line-height: 2;
+  font-size: 1.08rem;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: float 7s linear forwards;
+  z-index: 0;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+#message {
+  min-height: 45px;
+  color: #ffd9df;
+}
+
+.music {
+  background: transparent;
+  color: #ffe2e8;
+  border: 1px solid #ffe2e8;
+}
+
+#secret {
+  color: #ffd9df;
+  font-style: italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="content container">
+
+<h1>Bir küçük özür... ♡</h1>
+
+<p>
+Bazen söylemek istediklerimi doğru şekilde söyleyemiyorum.<br>
+Ama bu kez sana küçük bir şey hazırlamak istedim.
+</p>
+
+<img src="couple.jpg" class="photo" id="ourPhoto" alt="İkimizin fotoğrafı">
+
+<p>
+Bazı fotoğraflar sadece fotoğraf değildir.<br>
+Bir anı, bir gülümsemeyi ve bir insanı hatırlatır.
+</p>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+♫ Müziğimizi aç
+</button>
+
+<audio id="song" loop>
+<source src="Lovers Rock.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="question">
+
+<h2>Beni affediyor musun? 🥺</h2>
+
+<p>
+Biraz düşün... ama çok da düşünme. 🙈
+</p>
+
+<button class="yes" onclick="forgive()">
+Evet ❤️
+</button>
+
+<button class="no" id="noBtn" onclick="noClicked()">
+Hayır 🙃
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<div class="card hidden" id="letterCard">
+
+<h2>Bir şey daha söylemek istiyorum... ❤️</h2>
+
+<p id="letter"></p>
+
+<p id="secret" class="hidden">
+Psst... fotoğrafımıza birkaç kez dokun bakalım. 🤭
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const song = document.getElementById("song");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+  if (song.paused) {
+    song.play().then(() => {
+      musicBtn.innerText = "♫ Müziği durdur";
+    }).catch(() => {
+      musicBtn.innerText = "♫ Tekrar dene";
+    });
+  } else {
+    song.pause();
+    musicBtn.innerText = "♫ Müziğimizi aç";
+  }
+}
+
+let noCount = 0;
+
+const messages = [
+  "Emin misin? 🥺",
+  "Bir kez daha düşünsen? 🙈",
+  "Bu buton da biraz inatçı çıktı. 😅",
+  "Kalbim şu an küçük bir dilek tutuyor. ❤️",
+  "Tamam, şaka bir yana... seçimin senin. ❤️"
+];
+
+function noClicked() {
+  noCount++;
+
+  const btn = document.getElementById("noBtn");
+  const msg = document.getElementById("message");
+
+  msg.innerText = messages[Math.min(noCount - 1, messages.length - 1)];
+
+  if (noCount < 5) {
+    btn.style.transform =
+      `translate(${Math.random()*120-60}px, ${Math.random()*80-40}px)`;
+  } else {
+    btn.style.transform = "none";
+    btn.innerText = "Hayır, gerçekten 🙃";
+  }
+}
+
+function forgive() {
+
+  document.getElementById("question").classList.add("hidden");
+
+  const letterCard = document.getElementById("letterCard");
+  letterCard.classList.remove("hidden");
+
+  song.play().then(() => {
+    musicBtn.innerText = "♫ Müziği durdur";
+  }).catch(() => {});
+
+  const text = `Bazen düşünmeden konuşabiliyorum, bazen de yanlış kelimeler seçebiliyorum. Eğer seni kırdıysam gerçekten özür dilerim.
+
+Seni kırmak isteyeceğim son şeylerden biri bile değil.
+
+Her zaman mükemmel olacağımı söyleyemem. Ama yanlışlarımı fark etmeye, seni anlamaya ve daha iyi olmaya çalışmak istiyorum.
+
+Bir tartışma, birkaç yanlış anlaşılma... bunların senin benim için ne kadar değerli olduğunu değiştirmesini istemiyorum.
+
+Bu küçük sayfayı belki biraz gülümsemen, belki de kızgınlığının azalması için yaptım.
+
+Romantiklik dozunu ayarlamaya çalıştım ama sanırım ayar düğmesi sende kalmış. 😌
+
+İyi ki hayatımda varsın.
+
+İyi ki o düğüne gitmişiz, büyücü kız. 🪄❤️`;
+
+  typeWriter(text);
+}
+
+function typeWriter(text) {
+  const el = document.getElementById("letter");
+  el.innerText = "";
+
+  let i = 0;
+
+  function write() {
+    if (i < text.length) {
+      el.innerText += text.charAt(i);
+      i++;
+      setTimeout(write, 35);
+    } else {
+      document.getElementById("secret").classList.remove("hidden");
+    }
+  }
+
+  write();
+}
+
+let photoClicks = 0;
+
+document.getElementById("ourPhoto").addEventListener("click", () => {
+  photoClicks++;
+
+  if (photoClicks >= 5) {
+    document.getElementById("secret").innerText =
+      "Gizli mesaj: Seni kızdırmak değil, yüzünü güldürmek istiyorum. ❤️";
+    document.getElementById("secret").classList.remove("hidden");
+    photoClicks = 0;
+  }
+});
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = ["♡", "♥️", "❤", "✨"][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  heart.style.color = "#ffd1dc";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
