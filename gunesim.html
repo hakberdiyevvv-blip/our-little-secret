@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Güneşim ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;color:#fff5fa;
+font-family:Georgia,serif;
+background:linear-gradient(135deg,#6d164b,#b94b83,#e28bb4,#77205a);
+background-size:300% 300%;animation:bg 12s infinite alternate;
+text-align:center;padding:25px 15px;overflow-x:hidden
+}
+@keyframes bg{0%{background-position:0 0}100%{background-position:100% 100%}}
+.heart{position:fixed;bottom:-30px;animation:float 8s linear infinite;opacity:.6;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.card{
+max-width:650px;margin:35px auto;padding:30px 24px;
+background:rgba(70,15,55,.35);border:1px solid rgba(255,255,255,.4);
+border-radius:25px;backdrop-filter:blur(10px);
+box-shadow:0 10px 40px rgba(0,0,0,.15)
+}
+h1{font-size:2rem}
+h2{font-size:1.4rem}
+p{line-height:1.9;font-size:1.05rem}
+button{
+border:1px solid white;border-radius:30px;padding:13px 23px;
+background:#f5b5d2;color:#5b1742;font-size:16px;
+cursor:pointer;margin:8px;transition:.2s
+}
+button:hover{transform:scale(1.05)}
+input{
+padding:14px;border-radius:15px;border:1px solid white;
+background:transparent;color:white;text-align:center;font-size:20px;width:100%;
+letter-spacing:6px
+}
+.hidden{display:none}
+.photo{width:100%;max-width:420px;border-radius:20px;border:3px solid #fff;margin:20px auto}
+.small{font-size:.85rem;opacity:.8}
+#noBtn{position:relative}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="card" id="lock">
+<div style="font-size:50px">🌹</div>
+<p class="small">A LITTLE SECRET</p>
+<h1>Güneşim ♡</h1>
+<p>Bu küçük dünyanın bir anahtarı var...<br>Belki de onu zaten biliyorsundur. ♡</p>
+<input id="pin" type="password" maxlength="4" placeholder="••••">
+<br><br>
+<button onclick="unlock()">Aç bakalım ♡</button>
+<p id="lockMsg"></p>
+<p class="small">ONLY FOR YOU</p>
+</div>
+
+<div class="card hidden" id="welcome">
+<div style="font-size:45px">🌷</div>
+<h1>Merhaba, Balım ♡</h1>
+<p>
+Sana küçük bir şey hazırlamak istedim.<br>
+Öyle büyük bir şey değil... sadece yüzünde küçük bir gülümseme oluşturabilecek bir şey.
+</p>
+<p>Hazırsan başlayalım. 😌</p>
+<button onclick="start()">Başlayalım ♡</button>
+</div>
+
+<div class="card hidden" id="quiz">
+<h2 id="qTitle"></h2>
+<p id="qText"></p>
+<div id="answers"></div>
+<p id="feedback"></p>
+</div>
+
+<div class="card hidden" id="photoCard">
+<h2>Bir dakika, Balım... ❤️</h2>
+<p>Bunu da buraya bırakmak istedim.</p>
+<img src="couple.JPG" class="photo" alt="Bizim fotoğrafımız">
+<p>
+Bazı anlar var, insan tekrar yaşayamasa bile<br>
+hatırladığında yüzünde istemsiz bir gülümseme oluşuyor.
+</p>
+<p>Bu fotoğraf da benim için onlardan biri. ♡</p>
+<button onclick="showFinal()">Devam et 🌷</button>
+</div>
+
+<div class="card hidden" id="final">
+<h2>Bir şey daha söylemek istiyorum... ❤️</h2>
+<p id="letter"></p>
+<p style="font-size:25px">🌷 ❤️ 🌷</p>
+<button onclick="toggleMusic()" id="musicBtn">♫ Müziği aç</button>
+<p class="small">Biraz tebessüm, biraz sevgi... hepsi sana. ♡</p>
+</div>
+
+<audio id="song" loop>
+<source src="BLOK3-Kusura-Bakma-8.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const questions=[
+{
+title:"İlk soru, Güneşim ☀️",
+text:"Bence senin en güzel özelliğin hangisi?",
+answers:["Gülüşün ❤️","Bazen çocuk gibi olman 😄","Kalbin 🥹","Hepsi, tabii ki 😌"],
+messages:["Gülüşün gerçekten ayrı bir mesele... ❤️","O tarafını kaybetme hiç, çok güzel. 😄","Kalbinin güzelliği bazen kelimelerden daha çok şey anlatıyor. 🥹","Hileli cevap ama kabul edildi. 😌❤️"]
+},
+{
+title:"Bir soru daha, Balım 🌷",
+text:"Şimdi bir yere kaçabilsek, hangisini seçerdin?",
+answers:["Deniz kenarında gün batımı 🌅","Yağmurda yürüyüş ☔","Küçük bir kafede kahve ☕","Hiç plan yapmadan dolaşmak 🗺️"],
+messages:["Gün batımı ve sen... güzel bir fikir. 🌅","Biraz romantiklik, biraz ıslanmak. ☔😄","Kahve, sohbet ve sen. Bence yeterince güzel. ☕","Bazen en güzel plan plansız olandır. ❤️"]
+},
+{
+title:"Son soru 😏",
+text:"Sana biraz fazla güzel şeyler söylememden şikâyetçi misin?",
+answers:["Hayır, devam et ❤️","Biraz daha olabilir 😌","Bazen utanıyorum 🙈","Sen bildiğini yap 😂"],
+messages:["O zaman susmak için bir nedenim kalmadı. ❤️","Not edildi, romantiklik seviyesi artırılıyor. 😌","Utanman bile ayrı tatlı ama bunu yüzüne söylemeyeceğim... şimdilik. 🙈","Bu cevabın sorumluluğunu artık sen taşıyorsun. 😂❤️"]
+}
+];
+
+let current=0;
+let musicPlaying=false;
+
+function unlock(){
+if(document.getElementById("pin").value==="2609"){
+document.getElementById("lock").classList.add("hidden");
+document.getElementById("welcome").classList.remove("hidden");
+}else{
+document.getElementById("lockMsg").innerText="Hmm... anahtar yanlış gibi 🙈";
+}
+}
+
+function start(){
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+showQuestion();
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("qTitle").innerText=q.title;
+document.getElementById("qText").innerText=q.text;
+document.getElementById("feedback").innerText="";
+let box=document.getElementById("answers");
+box.innerHTML="";
+q.answers.forEach((a,i)=>{
+let b=document.createElement("button");
+b.innerText=a;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
+}
+
+function answer(i){
+let q=questions[current];
+document.getElementById("answers").innerHTML="";
+document.getElementById("feedback").innerText=q.messages[i];
+let b=document.createElement("button");
+b.innerText="Devam et ♡";
+b.onclick=()=>{
+current++;
+if(current<questions.length)showQuestion();
+else{
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("photoCard").classList.remove("hidden");
+}
+};
+document.getElementById("answers").appendChild(b);
+}
+
+function showFinal(){
+document.getElementById("photoCard").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+typeLetter();
+}
+
+const textLetter=`Balım...
+
+Bazen sana ne söyleyeceğimi düşünüyorum ama kelimeler düşündüğüm kadar kolay gelmiyor.
+
+Seninle konuşmak, gün içinde bir şeyleri paylaşmak, bazen saçma şeylere gülmek... Bunların hepsi fark etmeden günümün güzel bir parçası oluyor.
+
+Sana her zaman mükemmel şeyler söyleyemeyebilirim. Bazen fazla düşünürüm, bazen saçma konuşurum, bazen de seni güldürmek için uğraşırken kendim komik duruma düşerim. 😂
+
+Ama bilmeni istediğim bir şey var: Seni tanıdığıma, hayatımda senin gibi birinin olduğuna gerçekten mutluyum.
+
+Güneşim, umarım hayat sana hep güzel şeyler getirir. Ve umarım o güzel gülüşünü mümkün olduğunca çok görürüm.
+
+Romantiklik dozunu ayarlamaya çalıştım ama sanırım ayar düğmesi sende kalmış. 😌❤️
+
+Seni gülümsetmek için hazırladığım bu küçük sayfa da bunun bir parçası.
+
+İyi ki varsın, Balım. ♡`;
+
+function typeLetter(){
+let el=document.getElementById("letter");
+el.innerText="";
+let i=0;
+let timer=setInterval(()=>{
+if(i<textLetter.length){
+el.innerText+=textLetter.charAt(i);
+i++;
+}else clearInterval(timer);
+},35);
+}
+
+function toggleMusic(){
+let song=document.getElementById("song");
+let btn=document.getElementById("musicBtn");
+if(musicPlaying){
+song.pause();
+musicPlaying=false;
+btn.innerText="♫ Müziği aç";
+}else{
+song.play().then(()=>{
+musicPlaying=true;
+btn.innerText="♫ Müziği durdur";
+}).catch(()=>{btn.innerText="♫ Tekrar dene";});
+}
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerText=["❤️","💕","💗","🌷"][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},700);
+</script>
+</body>
+</html>
