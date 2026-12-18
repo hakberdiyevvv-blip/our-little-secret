@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9e5">
+<title>Sabina ☀️</title>
+<style>
+:root{--bg:#f8e9e5;--paper:#fffaf7;--rose:#bd737c;--wine:#743e45;--ink:#62494a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 12%,#fff8f5 0,transparent 27%),linear-gradient(160deg,#fbeeea,#f3dfdb);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"♡   ♥      ♡        ♥     ♡";position:fixed;inset:0;pointer-events:none;color:#d58e96;opacity:.12;font-size:42px;letter-spacing:30px;line-height:2.4;word-break:break-all;z-index:0}
+main{position:relative;z-index:1;width:min(680px,92%);margin:auto;padding:38px 0 55px}
+header{text-align:center;padding:15px 10px 25px}
+.eyebrow{font:12px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#806765}
+h1{font-size:clamp(42px,9vw,64px);font-style:italic;font-weight:400;color:var(--rose);margin:23px 0 8px}
+.subtitle{font:13px Arial,sans-serif;letter-spacing:.1em;color:#987a75}
+.panel{background:rgba(255,250,247,.91);border:1px solid #ead4cf;border-radius:23px;padding:25px 22px;box-shadow:0 16px 38px #74474b12;margin:16px 0}
+h2{font-size:27px;font-weight:400;font-style:italic;text-align:center;color:#a95e69;margin:0 0 16px}
+p{font-size:16px;line-height:1.85;margin:0 0 13px}
+.center{text-align:center}
+input{width:100%;padding:15px 16px;border:1px solid #dfc4bf;border-radius:13px;background:#fff;color:#65494b;font-size:16px;text-align:center;letter-spacing:.15em;outline:none}
+input:focus{border-color:#bb737c;box-shadow:0 0 0 3px #bb737c22}
+button{border:0;border-radius:999px;padding:13px 23px;background:var(--wine);color:white;font-size:15px;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary{width:100%;margin-top:12px}
+.small{font:12px Arial,sans-serif;color:#a07e79;margin-top:10px;min-height:16px}
+#surprise{display:none}
+#surprise.visible{display:block;animation:appear .8s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.music{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 24px}
+.music button{background:#b66b75}
+.note{padding:21px 19px;margin:17px 0;border-radius:18px;background:#fffdfb;border:1px solid #f0dfda}
+.note h3{text-align:center;color:#ae6871;font-size:22px;font-style:italic;font-weight:400;margin:0 0 12px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+figure{margin:0;background:white;padding:6px;border-radius:13px;box-shadow:0 5px 17px #68434713}
+figure img{width:100%;height:230px;object-fit:cover;border-radius:9px;display:block}
+figcaption{text-align:center;font-size:13px;font-style:italic;color:#89696b;padding:8px 3px 3px}
+.final{text-align:center;padding:25px 8px 5px}
+.heart{font-size:45px;color:#c2747d;animation:beat 1.5s infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
+.actions button:last-child{background:#c48b91;color:#fff}
+footer{text-align:center;font:11px Arial,sans-serif;letter-spacing:.17em;color:#a3847f;margin-top:25px}
+@media(max-width:480px){main{padding-top:25px}.panel{padding:21px 17px}figure img{height:175px}p{font-size:15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Sana küçük bir şey hazırladım</div>
+  <h1>Sabina ☀️</h1>
+  <div class="subtitle">Kalbimden sana ayrılmış küçük bir sayfa</div>
+</header>
+
+<section class="panel center" id="lock">
+  <h2>☀️ Küçük bir şey...</h2>
+  <p class="center">Sana ayırdığım küçük bir sayfa var.<br>İçinde birkaç fotoğraf, birkaç cümle ve kocaman bir sevgi…</p>
+  <input id="password" type="password" inputmode="numeric" placeholder="Şifreyi gir..." aria-label="Şifre">
+  <button class="primary" id="unlock">Aç ❤️</button>
+  <div class="small" id="error" aria-live="polite"></div>
+</section>
+
+<div id="surprise">
+  <section class="panel">
+    <h2>Güneşim ☀️</h2>
+    <p class="center">Bunu okurken yüzünde küçük bir gülümseme olsun istedim. ❤️</p>
+    <div class="music">
+      <button id="musicButton">♫ Şarkımızı aç</button>
+      <audio id="song" src="Lovers%20Rock.mp3" preload="none"></audio>
+    </div>
+    <p>Bazen insan, sevdiği birine anlatmak istediği her şeyi kelimelere sığdıramıyor. Ben de sana küçük bir şey hazırlamak istedim. Belki büyük bir hediye değil ama içinde sana ait birçok güzel duygu var.</p>
+    <p><strong>Seni seviyorum.</strong> Çünkü sen benim için sıradan biri değilsin. Gülüşün, konuşman, heyecanın, bazen sessizliğin… Hepsinin bende ayrı bir yeri var.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Bizden birkaç güzel anı ♡</h2>
+    <p class="center">Her fotoğrafın ayrı bir hikâyesi, her anın bende ayrı bir yeri var.</p>
+    <div class="gallery">
+      <figure><img src="images/anilar-1.jpeg" alt="Birlikte çekilmiş fotoğrafımız"><figcaption>Güzel bir günümüz…</figcaption></figure>
+      <figure><img src="images/anilar-2.jpeg" alt="Birlikte çekilmiş fotoğrafımız"><figcaption>Yan yana olduğumuz anlar.</figcaption></figure>
+      <figure><img src="images/anilar-3.jpeg" alt="Birlikte çekilmiş fotoğrafımız"><figcaption>Küçük ama kıymetli bir anı.</figcaption></figure>
+      <figure><img src="images/anilar-4.jpeg" alt="Birlikte çekilmiş fotoğrafımız"><figcaption>Biriktireceğimiz daha çok anı var.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="note">
+      <h3>Sen benim için çok kıymetlisin</h3>
+      <p>Umarım kendine bazen benim gözümden bakabilirsin. Çünkü o zaman ne kadar özel, güzel ve kıymetli biri olduğunu daha iyi anlardın.</p>
+      <p>Başardıkların kadar yorulduğun günlerde gösterdiğin çaba da değerli. Her şeyi aynı anda başarmak zorunda değilsin. Sen olduğun için değerlisin. Seninle gurur duyuyorum. ❤️</p>
+    </div>
+    <div class="note">
+      <h3>Sınavların için… 📚</h3>
+      <p>Güzelim, önünde yoğun ve yorucu günler olduğunu biliyorum. Bazen stres yapacak, yorulacak, belki de her şey üst üste gelecek. Ama kendine güvenmeni istiyorum.</p>
+      <p>Emeklerinin karşılığını alacağına inanıyorum. Sınavların nasıl geçerse geçsin, senin değerini notların belirlemiyor. Bol şans sevgilim. Ben sana inanıyorum. ☀️</p>
+    </div>
+    <div class="note">
+      <h3>Senden özür dilemek istiyorum</h3>
+      <p>Bazen farkında olmadan sinirini bozabiliyor, seni yorabiliyorum. Bunun için özür dilerim. Seni üzmek veya huzurunu kaçırmak istemem.</p>
+      <p>Bazen şakalaşırken ya da ısrar ederken dozunu kaçırabiliyorum. Ama seni kırmak hiçbir zaman niyetim değil. Seni daha iyi anlamayı, daha dikkatli olmayı ve yanında kendini iyi hissettirmeyi istiyorum.</p>
+    </div>
+    <div class="note">
+      <h3>Bazen seni kıskanıyorum ❤️</h3>
+      <p>Bazen seni kıskanıyorum, bunu inkâr etmeyeceğim. Çünkü benim için özelsin ve sana karşı hislerim güçlü.</p>
+      <p>Ama seni sevmenin, seni kısıtlamak ya da özgürlüğünü azaltmak olmadığını biliyorum. Bazen kıskançlığımı doğru ifade edemeyebilir, gereğinden fazla tepki verebilirim. Böyle zamanlarda kendi duygularıma kapılmak yerine seni anlamaya çalışmak istiyorum.</p>
+      <p>Sana güvenmek, huzurunu korumak ve yanında kendin gibi olabildiğin biri olmak istiyorum. Seni sahiplenmek isterken seni yormak değil, yanında kendini güvende ve değerli hissettirmek istiyorum. ❤️</p>
+    </div>
+    <div class="note">
+      <h3>Bir şeyi hiç unutma</h3>
+      <p>Yorulduğunda dinlen, canın sıkıldığında kendine zaman ver, başaramadığını düşündüğünde yeniden dene. Gülmeyi ve kendine iyi davranmayı unutma.</p>
+      <p>Ben senin sadece güzel günlerinde değil, zorlandığın günlerde de yanında olmayı istiyorum.</p>
+    </div>
+  </section>
+
+  <section class="panel final">
+    <div class="heart">♥</div>
+    <h2>İyi ki sen…</h2>
+    <p>Bu küçük sayfa sana her açıldığında ne kadar kıymetli olduğunu hatırlatsın.</p>
+    <p><strong>Seni seviyorum. İyi ki hayatımdasın. ❤️</strong></p>
+    <div class="actions">
+      <button id="yes">Ben de seni seviyorum ❤️</button>
+      <button id="hug">Sana kocaman sarıldım 🤗</button>
+    </div>
+    <p class="small" id="reply"></p>
+  </section>
+</div>
+<footer>KÜÇÜK BİR SAYFA, İÇİNDEKİ HİS GERÇEK. ♡</footer>
+</main>
+<script>
+const SECRET = "2710";
+const input = document.getElementById("password");
+const unlock = () => {
+  if (input.value === SECRET) {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("surprise").classList.add("visible");
+    document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+  } else {
+    document.getElementById("error").textContent = "Şifre doğru değil, bir daha dene ❤️";
+    input.select();
+  }
+};
+document.getElementById("unlock").addEventListener("click", unlock);
+input.addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+const audio = document.getElementById("song");
+document.getElementById("musicButton").addEventListener("click", async () => {
+  const btn = document.getElementById("musicButton");
+  try {
+    if (audio.paused) { await audio.play(); btn.textContent = "Ⅱ Şarkıyı durdur"; }
+    else { audio.pause(); btn.textContent = "♫ Şarkımızı aç"; }
+  } catch(e) { btn.textContent = "Müzik dosyasını kontrol et"; }
+});
+audio.addEventListener("ended", () => document.getElementById("musicButton").textContent = "♫ Şarkımızı aç");
+document.getElementById("yes").addEventListener("click",()=>document.getElementById("reply").textContent="Bu mesaj yüzümde kocaman bir gülümseme oluşturdu. ❤️");
+document.getElementById("hug").addEventListener("click",()=>document.getElementById("reply").textContent="Sana sımsıkı sarıldım, bırakmak yok. 🤗❤️");
+</script>
+</body>
+</html>
